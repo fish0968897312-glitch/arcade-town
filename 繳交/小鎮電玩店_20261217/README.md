@@ -6,6 +6,13 @@ title: 程式設計與實習（一）：小鎮電玩店（三小時實作）　�
 
 # 程式設計與實習（一）：小鎮電玩店（三小時實作）　作業筆記
 
+:::info
+🌐 **作品網站（可直接執行）**：https://fish0968897312-glitch.github.io/arcade-town/
+📦 **程式碼壓縮檔下載**：https://fish0968897312-glitch.github.io/arcade-town/%E7%B9%B3%E4%BA%A4/%E5%B0%8F%E9%8E%AE%E9%9B%BB%E7%8E%A9%E5%BA%97_20261217/%E5%B0%8F%E9%8E%AE%E9%9B%BB%E7%8E%A9%E5%BA%97_20261217_%E7%A8%8B%E5%BC%8F%E7%A2%BC.zip
+💻 **GitHub 原始碼**：https://github.com/fish0968897312-glitch/arcade-town
+📝 **HackMD 筆記**：https://hackmd.io/@dqpodiowfwf/Skx7kf-bXl
+:::
+
 ## 詢問AI_1
 
 > 需求卡｜結果：成功｜2026/12/17 14:54:09
@@ -1319,7 +1326,7 @@ animate();
 
 ## 作業檢核清單
 
-> 完成 1 / 8 項（打包時間：2026/12/17 15:27:28）
+> 完成 1 / 8 項（打包時間：2026/12/17 15:28:23）
 
 - [x] 有詢問 AI 的筆記紀錄（1 段）
 - [ ] 驗收條件全部通過（0 / 5）

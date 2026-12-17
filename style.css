@@ -1,0 +1,206 @@
+/* 重設預設邊界並鎖定全螢幕，避免捲動影響操作 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #12121a;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* 3D 場景填滿整個視窗 */
+#scene-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 過場黑幕遮罩 */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 20;
+}
+
+#fade-overlay.active {
+  opacity: 1;
+}
+
+/* 闖關完成橫幅：固定在畫面上方中央 */
+#clear-banner {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  background: linear-gradient(135deg, rgba(28, 16, 52, 0.94), rgba(145, 24, 118, 0.94));
+  color: #fff7fb;
+  border: 2px solid #ff66cc;
+  box-shadow: 0 0 24px rgba(255, 102, 204, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45);
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  white-space: nowrap;
+}
+
+#clear-banner.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* 互動提示文字：桌機預設在畫面下方中央 */
+#prompt-text {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 17, 28, 0.82);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#prompt-text.show {
+  opacity: 1;
+}
+
+/* 全螢幕 p5.js 遊戲容器 */
+#game-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: none;
+  z-index: 30;
+}
+
+#game-modal.open {
+  display: block;
+}
+
+#game-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* 手機 / 觸控控制區：預設在桌機隱藏，窄螢幕或觸控裝置顯示 */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+}
+
+#dpad {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.dpad-middle {
+  display: flex;
+  gap: 44px;
+}
+
+.dir-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: rgba(24, 28, 44, 0.78);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+}
+
+.dir-btn:active,
+.dir-btn.pressed {
+  background: rgba(255, 102, 204, 0.85);
+  transform: scale(0.95);
+}
+
+/* 右下角圓形 E 按鈕 */
+#action-e-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2.5px solid #ff80d5;
+  background: rgba(120, 24, 102, 0.86);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(255, 102, 204, 0.5);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#action-e-btn:active,
+#action-e-btn.pressed {
+  background: rgba(255, 90, 200, 0.98);
+  transform: scale(0.94);
+}
+
+/* 手機模式（螢幕寬度 <= 900px 或支援粗指標觸控） */
+@media (max-width: 900px), (pointer: coarse) {
+  #mobile-controls {
+    display: block;
+  }
+
+  /* 手機時將提示文字改放畫面上方，避免被按鈕或手指擋住 */
+  #prompt-text {
+    top: 78px;
+    bottom: auto;
+    font-size: 15px;
+    padding: 8px 16px;
+  }
+}
